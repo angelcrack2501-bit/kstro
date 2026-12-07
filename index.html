@@ -183,7 +183,7 @@ function paint(){
   $('bigCover').src=cov(x);$('npImg').src=cov(x);$('bgart').style.backgroundImage=`url(${cov(x)})`;
   $('hTitle').textContent=x.t;$('npT').textContent=x.t;$('npK').textContent=x.s;
   document.title=x.t+' · KSTRO';renderLyrics();
-  if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:x.t,artist:x.s,album:'A Fuego',artwork:[{src:new URL(cov(x),location.href).href,sizes:'800x800',type:'image/jpeg'}]})}catch(e){}}
+  if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:x.t,artist:x.s,album:'A Fuego',artwork:[{src:new URL('covers/hd/'+x.id+'-512.jpg',location.href).href,sizes:'512x512',type:'image/jpeg'},{src:new URL('covers/hd/'+x.id+'.jpg',location.href).href,sizes:'1254x1254',type:'image/jpeg'}]})}catch(e){}}
 }
 function load(k,play,at){
   i=(k+T.length)%T.length;au.src='audio/'+T[i].id+'.mp3';
@@ -216,7 +216,9 @@ sk.addEventListener('input',()=>{dragging=true;const d=au.duration||T[i]?.d||0;s
 sk.addEventListener('change',()=>{if(i<0)load(0,false);const d=au.duration||T[i].d;au.currentTime=sk.value/1000*d;dragging=false});
 if('mediaSession' in navigator){const ms=navigator.mediaSession;
   ms.setActionHandler('play',()=>au.play());ms.setActionHandler('pause',()=>au.pause());
-  ms.setActionHandler('nexttrack',()=>load(nextK(),true));ms.setActionHandler('previoustrack',()=>load(i-1,true));}
+  ms.setActionHandler('nexttrack',()=>load(nextK(),true));ms.setActionHandler('previoustrack',()=>load(i-1,true));
+  for(const a of ['seekbackward','seekforward']){try{ms.setActionHandler(a,null)}catch(e){}}
+  try{ms.setActionHandler('seekto',d=>{au.currentTime=d.seekTime})}catch(e){}}
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.code==='Space'){e.preventDefault();toggle()}});
 
 
